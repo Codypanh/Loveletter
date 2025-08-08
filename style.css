@@ -1,0 +1,102 @@
+body {
+  background: radial-gradient(circle, #ffd6e0 0%, #ffc2d1 100%);
+  min-height: 100vh;
+  font-family: 'Segoe UI', sans-serif;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.envelope {
+  position: relative;
+  width: 600px;
+  height: 330px;
+  cursor: pointer;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  transition: box-shadow 0.2s;
+}
+
+.envelope-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 22px;
+  box-shadow: 0 12px 32px rgba(255, 70, 120, 0.12);
+  z-index: 1;
+}
+
+.letter {
+  position: absolute;
+  left: 50%;
+  bottom: 60px;
+  transform: translate(-50%, 65%) scale(0.94);
+  width: 92%;
+  background: #fff9fa;
+  border-radius: 20px;
+  box-shadow: 0 8px 40px rgba(255, 85, 120, 0.22);
+  padding: 38px 20px 24px 20px;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    transform 0.8s cubic-bezier(.65,1.8,.5,1),
+    opacity 0.6s;
+  text-align: center;
+}
+
+.letter h1 {
+  color: #e2406a;
+  font-size: 2.1em;
+  font-weight: bold;
+  margin-bottom: 14px;
+}
+
+.letter p {
+  color: #d72660;
+  font-size: 1.18em;
+  margin: 8px 0;
+}
+
+/* Khi mở thư */
+.envelope.open .letter {
+  opacity: 1;
+  pointer-events: all;
+  transform: translate(-50%, -96%) scale(1.02) rotate(-2deg);
+  transition:
+    transform 0.7s cubic-bezier(.2,1.7,.5,1),
+    opacity 0.4s;
+  z-index: 2;
+}
+
+.click-note {
+  margin-top: 26px;
+  color: #df5385;
+  font-size: 1.1em;
+  animation: upDown 2s infinite alternate;
+  letter-spacing: 1.2px;
+}
+
+@keyframes upDown {
+  to { transform: translateY(-9px); }
+}
+
+@media (max-width: 650px) {
+  .envelope {
+    width: 96vw;
+    height: 54vw;
+    max-width: 99vw;
+    max-height: 420px;
+  }
+  .letter {
+    width: 98%;
+    padding: 22px 6px 14px 6px;
+  }
+}
